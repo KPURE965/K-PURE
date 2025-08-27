@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Pure - Skincare Coreano</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            margin: 0;
+            padding: 0;
+            color: #444;
+        }
+        header {
+            background-color: #f8e1e7;
+            color: #b8860b; /* dorado */
+            text-align: center;
+            padding: 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            font-size: 1.2em;
+        }
+        .objetivo {
+            padding: 20px;
+            background-color: #fde2e4;
+            color: #444;
+            text-align: center;
+            border-bottom: 2px solid #b8860b;
+        }
+        .productos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .producto {
+            background-color: #fff0f5;
+            border: 2px solid #b8860b;
+            border-radius: 10px;
+            width: 220px;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+        }
+        .producto img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .producto h3 {
+            margin: 10px 0 5px 0;
+        }
+        .producto p {
+            margin: 5px 0;
+            color: #555;
+        }
+        .producto button {
+            background-color: #b8860b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .producto button:hover {
+            background-color: #daa520;
+        }
+        footer {
+            background-color: #f8e1e7;
+            color: #444;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        #carrito {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #fde2e4;
+            padding: 10px;
+            border: 2px solid #b8860b;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>K-Pure</h1>
+        <p>Skincare Coreano para Jóvenes Adultos</p>
+    </header>
+    <section class="objetivo">
+        <h2>K-Pure como la marca de skincare coreano preferida por jóvenes adultos</h2>
+        <p> K-Pure </p>
+    </section>
+    <section class="productos">
+        <div class="producto">
+            <img src="https://via.placeholder.com/200x150" alt="Limpiador Facial">
+            <h3>Limpiador Facial</h3>
+            <p>$350 MXN</p>
+            <button onclick="agregarAlCarrito('Limpiador Facial', 350)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="https://via.placeholder.com/200x150" alt="Tónico Hidratante">
+            <h3>Tónico Hidratante</h3>
+            <p>$280 MXN</p>
+            <button onclick="agregarAlCarrito('Tónico Hidratante', 280)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="https://via.placeholder.com/200x150" alt="Serum Antioxidante">
+            <h3>Sérum Antioxidante</h3>
+            <p>$450 MXN</p>
+            <button onclick="agregarAlCarrito('Sérum Antioxidante', 450)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="https://via.placeholder.com/200x150" alt="Crema Hidratante">
+            <h3>Crema Hidratante</h3>
+            <p>$500 MXN</p>
+            <button onclick="agregarAlCarrito('Crema Hidratante', 500)">Comprar</button>
+        </div>
+    </section>
+    <div id="carrito">
+        <h4>Carrito</h4>
+        <ul id="lista-carrito"></ul>
+        <p>Total: $<span id="total">0</span> MXN</p>
+    </div>
+    <footer>
+        <p>&copy; 2025 K-Pure. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+        let total = 0;
+        function agregarAlCarrito(producto, precio) {
+            const lista = document.getElementById('lista-carrito');
+            const li = document.createElement('li');
+            li.textContent = `${producto} - $${precio} MXN`;
+            lista.appendChild(li);
+            total += precio;
+            document.getElementById('total').textContent = total;
+        }
+    </script>
+</body>
+</html>
